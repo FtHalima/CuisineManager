@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.cuisine.controller.LoginController"
+           style="-fx-background-color: linear-gradient(to bottom right, #E65100, #FF8F00);">
+
+    <VBox alignment="CENTER" spacing="18"
+          style="-fx-background-color:white; -fx-background-radius:16;
+                 -fx-padding:40; -fx-min-width:360; -fx-max-width:360;">
+
+        <Label text="CuisineManager"
+               style="-fx-font-size:26px; -fx-font-weight:bold; -fx-text-fill:#E65100;"/>
+        <Label text="Connectez-vous pour acceder a vos recettes"
+               style="-fx-text-fill:#795548; -fx-font-size:13px;"/>
+
+        <Separator/>
+
+        <VBox spacing="6">
+            <Label text="Adresse e-mail"/>
+            <TextField fx:id="txtEmail" promptText="votre@email.com"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Mot de passe"/>
+            <PasswordField fx:id="txtMotDePasse" promptText="••••••••"/>
+        </VBox>
+
+        <Label fx:id="lblErreur"
+               style="-fx-text-fill:#C62828; -fx-font-size:12px;"
+               wrapText="true"/>
+
+        <Button text="Se connecter"
+                onAction="#seConnecter"
+                maxWidth="Infinity"
+                style="-fx-background-color:#E65100; -fx-text-fill:white;
+                       -fx-font-weight:bold; -fx-background-radius:8;
+                       -fx-padding:10 24 10 24; -fx-cursor:hand;"/>
+
+        <Label text="Demo : admin@cuisine.ma / admin123"
+               style="-fx-text-fill:#9E9E9E; -fx-font-size:11px;"
+               alignment="CENTER" maxWidth="Infinity"/>
+    </VBox>
+</StackPane>

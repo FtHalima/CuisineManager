@@ -1,0 +1,30 @@
+.root {
+    -fx-background-color: #FFF8F0;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+.table-view .column-header {
+    -fx-background-color: #FFF3E0;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E65100;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #FFF3E0;
+    -fx-text-fill: #BF360C;
+}
+
+.split-pane-divider {
+    -fx-background-color: #E0D5CC;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.nav-btn-active {
+    -fx-background-color: rgba(255,255,255,0.25) !important;
+    -fx-text-fill: white !important;
+    -fx-font-weight: bold !important;
+}

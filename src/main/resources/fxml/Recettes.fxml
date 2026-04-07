@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cuisine.controller.RecetteController"
+            style="-fx-padding:16;">
+    <top>
+        <VBox spacing="12">
+            <Label text="Gestion des Recettes"
+                   style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#E65100;"/>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <TextField fx:id="txtRecherche"
+                           promptText="Rechercher une recette..." prefWidth="260"/>
+                <ComboBox fx:id="cbDifficulte" prefWidth="150"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="Ajouter" onAction="#ajouterRecette"
+                        style="-fx-background-color:#E65100; -fx-text-fill:white;
+                               -fx-font-weight:bold; -fx-background-radius:8;
+                               -fx-padding:8 20 8 20; -fx-cursor:hand;"/>
+            </HBox>
+            <Separator/>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.60" style="-fx-padding:12 0 0 0;">
+            <VBox spacing="10">
+                <TableView fx:id="tableRecettes" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colTitre"      text="Titre"      prefWidth="200"/>
+                        <TableColumn fx:id="colCategorie"  text="Categorie"  prefWidth="120"/>
+                        <TableColumn fx:id="colDifficulte" text="Difficulte" prefWidth="100"/>
+                        <TableColumn fx:id="colTemps"      text="Temps"      prefWidth="100"/>
+                        <TableColumn fx:id="colPortions"   text="Portions"   prefWidth="70"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Button fx:id="btnModifier"  text="Modifier"
+                            onAction="#modifierRecette" disable="true"
+                            style="-fx-background-color:#FF8F00; -fx-text-fill:white;
+                                   -fx-font-weight:bold; -fx-background-radius:8;
+                                   -fx-padding:8 16 8 16; -fx-cursor:hand;"/>
+                    <Button fx:id="btnSupprimer" text="Supprimer"
+                            onAction="#supprimerRecette" disable="true"
+                            style="-fx-background-color:#C62828; -fx-text-fill:white;
+                                   -fx-font-weight:bold; -fx-background-radius:8;
+                                   -fx-padding:8 16 8 16; -fx-cursor:hand;"/>
+                    <Button fx:id="btnFavori"    text="Ajouter favori"
+                            onAction="#toggleFavori" disable="true"
+                            style="-fx-background-color:transparent;
+                                   -fx-border-color:#E65100; -fx-border-radius:8;
+                                   -fx-border-width:2; -fx-text-fill:#E65100;
+                                   -fx-padding:6 14 6 14; -fx-cursor:hand;"/>
+                    <Pane HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblStatus" style="-fx-text-fill:#5D4037;"/>
+                </HBox>
+            </VBox>
+
+            <ScrollPane fitToWidth="true">
+                <VBox spacing="14" style="-fx-padding:16;
+                      -fx-background-color:white; -fx-background-radius:12;">
+                    <Label text="Detail / Formulaire"
+                           style="-fx-font-size:15px; -fx-font-weight:bold; -fx-text-fill:#5D4037;"/>
+                    <Separator/>
+                    <Label text="Titre *"/>
+                    <TextField fx:id="txtTitre" promptText="Ex: Poulet au citron"/>
+                    <Label text="Description"/>
+                    <TextArea fx:id="txtDescription" prefRowCount="3" wrapText="true"/>
+                    <HBox spacing="12">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Preparation (min)"/>
+                            <TextField fx:id="txtPreparation" promptText="20"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Cuisson (min)"/>
+                            <TextField fx:id="txtCuisson" promptText="30"/>
+                        </VBox>
+                    </HBox>
+                    <HBox spacing="12">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Portions"/>
+                            <TextField fx:id="txtPortions" promptText="4"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Difficulte"/>
+                            <ComboBox fx:id="cbDiffForm" maxWidth="Infinity"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </SplitPane>
+    </center>
+</BorderPane>

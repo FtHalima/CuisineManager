@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cuisine.controller.FavorisController"
+            style="-fx-padding:16;">
+    <top>
+        <VBox spacing="12">
+            <Label text="Mes Recettes Favorites"
+                   style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#E65100;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="lblStatus" style="-fx-text-fill:#5D4037;"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="Retirer des favoris" onAction="#retirerFavori"
+                        style="-fx-background-color:#C62828; -fx-text-fill:white;
+                               -fx-font-weight:bold; -fx-background-radius:8;
+                               -fx-padding:8 16 8 16; -fx-cursor:hand;"/>
+            </HBox>
+            <Separator/>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tableFavoris" style="-fx-padding:12 0 0 0;">
+            <columns>
+                <TableColumn fx:id="colTitre"      text="Titre"      prefWidth="260"/>
+                <TableColumn fx:id="colCategorie"  text="Categorie"  prefWidth="140"/>
+                <TableColumn fx:id="colDifficulte" text="Difficulte" prefWidth="110"/>
+                <TableColumn fx:id="colTemps"      text="Temps"      prefWidth="120"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>
